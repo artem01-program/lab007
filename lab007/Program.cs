@@ -1,111 +1,127 @@
-﻿
-using System;
+﻿using System;
 
 class Program
 {
+    
+    static double CalculatePrice(double price, double years)
+    {
+        return price - price * 0.1 * years;
+    }
+
+    static void RunTabulation()
+    {
+        double start = ReadDouble("Початок: ", 0, 50);
+        double end = ReadDouble("Кінець: ", start, 50);
+        double step = ReadDouble("Крок: ", 0.1, 50);
+
+        Tabulation(start, end, step);
+    }
+
+    static void Tabulation(double start, double end, double step)
+    {
+        Console.WriteLine("\nРоки       Вартість");
+
+        for (double i = start; i <= end; i += step)
+        {
+            double price = CalculatePrice(500000, i);
+
+            if (price < 0)
+                price = 0;
+
+            Console.WriteLine($"{i,-10:F1} {price:F2} грн");
+        }
+    }
+
+    static double ReadDouble(string prompt, double min, double max)
+    {
+        double number;
+
+        while (true)
+        {
+            Console.Write(prompt);
+
+            if (double.TryParse(Console.ReadLine(), out number)
+                && number >= min && number <= max)
+            {
+                return number;
+            }
+
+            Console.WriteLine("Помилка! Спробуйте ще раз.");
+        }
+    }
+
     static void Main()
     {
         int choice = 0;
 
         while (choice != 4)
         {
-            Console.WriteLine("=== АВТОСАЛОН ===");
-            Console.WriteLine("1. Довідка");
-            Console.WriteLine("2. Табулювання");
-            Console.WriteLine("3. Таблиця продажів");
-            Console.WriteLine("4. Вихід");
-            Console.Write("Ваш вибір: ");
+            choice = ShowMenu();
 
-            int.TryParse(Console.ReadLine(), out choice);
-
-            if (choice == 1)
+            switch (choice)
             {
-                Console.WriteLine("Тема: Автосалон");
-                Console.WriteLine("Сутність: Автомобіль");
-                Console.WriteLine("string VIN");
-                Console.WriteLine("string марка");
-                Console.WriteLine("int код моделі");
-                Console.WriteLine("int рік випуску");
-                Console.WriteLine("int пробіг");
-                Console.WriteLine("string колір");
-                Console.WriteLine("double ціна");
-                Console.WriteLine("bool чи проданий");
-            }
-            else if (choice == 2)
-            {
-                Console.Write("Введіть ціну автомобіля: ");
-                double price;
+                case 1:
+                    ShowAbout();
+                    Pause();
+                    break;
 
-                if (double.TryParse(Console.ReadLine(), out price))
-                {
-                    for (double i = 0; i <= 3.5; i += 0.5)
-                    {
-                        Console.WriteLine(i + " років - " +
-                            (price - price * 0.1 * i));
-                    }
-                }
-                else
-                    Console.WriteLine("Помилка!");
-            }
-            else if (choice == 3)
-            {
-                Console.Write("Кількість рядків: ");
-                int rows;
+                case 2:
+                    RunTabulation();
+                    Pause();
+                    break;
 
-                if (!int.TryParse(Console.ReadLine(), out rows) || rows <= 0)
-                {
-                    Console.WriteLine("Помилка!");
-                    Console.WriteLine("Натисніть клавішу...");
-                    Console.ReadKey();
-                    Console.Clear();
-                    continue;
-                }
+                case 3:
+                    Console.WriteLine("Таблиця продажів буде додана.");
+                    Pause();
+                    break;
 
-                Console.Write("Кількість стовпців: ");
-                int cols;
+                case 4:
+                    Console.WriteLine("Вихід з програми.");
+                    break;
 
-                if (!int.TryParse(Console.ReadLine(), out cols) || cols <= 0)
-                {
-                    Console.WriteLine("Помилка!");
-                    Console.WriteLine("Натисніть клавішу...");
-                    Console.ReadKey();
-                    Console.Clear();
-                    continue;
-                }
-
-                int[,] a = new int[rows, cols];
-
-                int total = 0;
-
-                for (int i = 0; i < rows; i++)
-                {
-                    int sum = 0;
-
-                    for (int j = 0; j < cols; j++)
-                    {
-                        Console.Write("Введіть кількість продажів: ");
-                        int.TryParse(Console.ReadLine(), out a[i, j]);
-
-                        sum += a[i, j];
-                        total += a[i, j];
-                    }
-
-                    Console.WriteLine("Сума рядка: " + sum);
-                }
-
-                Console.WriteLine("Загальний підсумок: " + total);
-            }
-            else if (choice != 4)
-            {
-                Console.WriteLine("Неправильний вибір!");
-            }
-
-            if (choice != 4)
-            {
-                Console.WriteLine("Натисніть будь-яку клавішу..");
-                Console.ReadKey();
-                Console.Clear();
+                default:
+                    Console.WriteLine("Неправильний вибір!");
+                    Pause();
+                    break;
             }
         }
+    }
+
+    static int ShowMenu()
+    {
+        Console.WriteLine("===== АВТОСАЛОН =====");
+        Console.WriteLine("1. Довідка");
+        Console.WriteLine("2. Табулювання");
+        Console.WriteLine("3. Таблиця продажів");
+        Console.WriteLine("4. Вихід");
+        Console.Write("Ваш вибір: ");
+
+        int choice;
+
+        if (int.TryParse(Console.ReadLine(), out choice))
+            return choice;
+
+        return 0;
+    }
+
+    static void Pause()
+    {
+        Console.WriteLine("\nНатисніть будь-яку клавішу...");
+        Console.ReadKey();
+        Console.Clear();
+    }
+
+    static void ShowAbout()
+    {
+        Console.WriteLine("Тема: Автосалон");
+        Console.WriteLine("Сутність: Автомобіль");
+        Console.WriteLine("string VIN");
+        Console.WriteLine("string марка");
+        Console.WriteLine("int код моделі");
+        Console.WriteLine("int рік випуску");
+        Console.WriteLine("int пробіг");
+        Console.WriteLine("string колір");
+        Console.WriteLine("double ціна");
+        Console.WriteLine("bool чи проданий");
     }
 }
