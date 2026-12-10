@@ -21,14 +21,13 @@ class Program
         int nextIndex = 1;
         int choice = 0;
 
-        while (choice != 4)
+        while (choice != 5)
         {
-            Console.WriteLine("===== АВТОСАЛОН =====");
             Console.WriteLine("1. Додати автомобіль");
             Console.WriteLine("2. Показати автомобілі");
             Console.WriteLine("3. Автоматичне заповнення");
-            Console.WriteLine("4. Вихід");
-            Console.Write("Ваш вибір: ");
+            Console.WriteLine("4. Показати середню ціну");
+            Console.WriteLine("5. Вихід");
 
             int.TryParse(Console.ReadLine(), out choice);
 
@@ -49,7 +48,21 @@ class Program
                     mileages, colors, prices, sold,
                     ref count, ref nextIndex);
             }
-            else if (choice != 4)
+            else if (choice == 4)
+            {
+                double average = CalculateAveragePrice(prices, sold, count);
+
+                if (count == 0)
+                {
+                    Console.WriteLine("Сховище порожнє!");
+                }
+                else
+                {
+                    Console.WriteLine("Середня ціна непроданих автомобілів: "
+                                      + average.ToString("F2") + " грн");
+                }
+            }
+            else if (choice != 5)
             {
                 Console.WriteLine("Неправильний вибір!");
             }
@@ -226,4 +239,26 @@ class Program
 
         Console.WriteLine("Додано 7 автомобілів!");
     }
+    
+    static double CalculateAveragePrice(double[] prices,
+        bool[] sold, int count)
+    {
+        double sum = 0;
+        int amount = 0;
+
+        for (int i = 0; i < count; i++)
+        {
+            if (sold[i] == false)
+            {
+                sum += prices[i];
+                amount++;
+            }
+        }
+
+        if (amount == 0)
+            return 0;
+
+        return sum / amount;
+    }
+
 }
