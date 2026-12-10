@@ -3,110 +3,44 @@ using System;
 
 class Program
 {
-    
-    static void FindMax(double[] values, int count,
-        out double max, out int index)
-    {
-        max = values[0];
-        index = 0;
-
-        for (int i = 1; i < count; i++)
-        {
-            if (values[i] > max)
-            {
-                max = values[i];
-                index = i;
-            }
-        }
-    }
-
-    static void ChangeNumber(int number)
-    {
-        number = 100;
-    }
-
-    static void ChangeArrayElement(double[] values)
-    {
-        values[0] = 999999;
-    }
-
     static void Main()
     {
-        double[] prices = new double[100];
+        const int Capacity = 100;
+
+        int[] numbers = new int[Capacity];
+        string[] vins = new string[Capacity];
+        string[] brands = new string[Capacity];
+        int[] models = new int[Capacity];
+        int[] years = new int[Capacity];
+        int[] mileages = new int[Capacity];
+        string[] colors = new string[Capacity];
+        double[] prices = new double[Capacity];
+        bool[] sold = new bool[Capacity];
+
         int count = 0;
+        int nextIndex = 1;
         int choice = 0;
 
-        while (choice != 5)
+        while (choice != 3)
         {
-            Console.WriteLine("1. Додати ціну автомобіля");
-            Console.WriteLine("2. Показати ціни");
-            Console.WriteLine("3. Знайти найдорожчий автомобіль");
-            Console.WriteLine("4. Перевірка параметрів");
-            Console.WriteLine("5. Вихід");
+            Console.WriteLine("===== АВТОСАЛОН =====");
+            Console.WriteLine("1. Додати автомобіль");
+            Console.WriteLine("2. Показати автомобілі");
+            Console.WriteLine("3. Вихід");
+            Console.Write("Ваш вибір: ");
 
             int.TryParse(Console.ReadLine(), out choice);
 
             if (choice == 1)
             {
-                if (count < 100)
-                {
-                    Console.Write("Введіть ціну автомобіля: ");
-                    double price;
-
-                    if (double.TryParse(Console.ReadLine(), out price))
-                    {
-                        AddValue(prices, ref count, price);
-                        Console.WriteLine("Ціну додано!");
-                    }
-                    else
-                    {
-                        Console.WriteLine("Помилка введення!");
-                    }
-                }
-                else
-                {
-                    Console.WriteLine("Масив заповнений!");
-                }
+                AddCar(numbers, vins, brands, models, years,
+                    mileages, colors, prices, sold,
+                    ref count, ref nextIndex);
             }
             else if (choice == 2)
             {
-                ShowValues(prices, count);
-            }
-            else if (choice == 3)
-            {
-                if (count > 0)
-                {
-                    FindMax(prices, count, out double max, out int index);
-
-                    Console.WriteLine("Найбільша ціна: " + max);
-                    Console.WriteLine("Номер автомобіля: " + index);
-                }
-                else
-                {
-                    Console.WriteLine("Масив порожній!");
-                }
-            }
-            else if (choice == 4)
-            {
-                int number = 10;
-
-                ChangeNumber(number);
-                Console.WriteLine("Число після методу: " + number);
-
-                if (count > 0)
-                {
-                    double oldPrice = prices[0];
-
-                    ChangeArrayElement(prices);
-
-                    Console.WriteLine("Ціна після зміни: " + prices[0]);
-
-                    prices[0] = oldPrice;
-                }
-                else
-                {
-                    Console.WriteLine("Масив порожній!");
-                }
+                ShowCars(numbers, vins, brands, models, years,
+                    mileages, colors, prices, sold, count);
             }
             else if (choice != 3)
             {
@@ -122,22 +56,133 @@ class Program
         }
     }
 
-    static void AddValue(double[] values, ref int count, double value)
+    static void AddCar(int[] numbers, string[] vins,
+        string[] brands, int[] models, int[] years,
+        int[] mileages, string[] colors, double[] prices,
+        bool[] sold, ref int count, ref int nextIndex)
     {
-        if (count < values.Length)
+        if (count >= 100)
         {
-            values[count] = value;
-            count++;
+            Console.WriteLine("Сховище заповнене!");
+            return;
         }
+
+        Console.Write("VIN: ");
+        vins[count] = ReadText();
+
+        Console.Write("Марка: ");
+        brands[count] = ReadText();
+
+        Console.Write("Код моделі: ");
+        models[count] = ReadInt();
+
+        Console.Write("Рік випуску: ");
+        years[count] = ReadInt();
+
+        Console.Write("Пробіг: ");
+        mileages[count] = ReadInt();
+
+        Console.Write("Колір: ");
+        colors[count] = ReadText();
+
+        Console.Write("Ціна: ");
+        prices[count] = ReadDouble();
+
+        Console.Write("Проданий? (так/ні): ");
+        string answer = ReadText().ToLower();
+
+        while (answer != "так" && answer != "ні")
+        {
+            Console.Write("Введіть так або ні: ");
+            answer = ReadText().ToLower();
+        }
+
+        sold[count] = answer == "так";
+
+        numbers[count] = nextIndex;
+        Console.WriteLine("Номер автомобіля: " + nextIndex);
+
+        nextIndex++;
+        count++;
+
+        Console.WriteLine("Автомобіль додано!");
     }
 
-    static void ShowValues(double[] values, int count)
+    static void ShowCars(int[] numbers, string[] vins,
+        string[] brands, int[] models, int[] years,
+        int[] mileages, string[] colors, double[] prices,
+        bool[] sold, int count)
     {
-        Console.WriteLine("\nЦіни автомобілів:");
+        if (count == 0)
+        {
+            Console.WriteLine("Сховище порожнє!");
+            return;
+        }
+
+        Console.WriteLine("\nСПИСОК АВТОМОБІЛІВ");
+
+        Console.WriteLine(
+            "№".PadRight(5) +
+            "VIN".PadRight(15) +
+            "Марка".PadRight(12) +
+            "Модель".PadRight(9) +
+            "Рік".PadRight(7) +
+            "Пробіг".PadRight(10) +
+            "Колір".PadRight(12) +
+            "Ціна".PadRight(14) +
+            "Проданий");
 
         for (int i = 0; i < count; i++)
         {
-            Console.WriteLine($"{i}. {values[i]} грн");
+            Console.WriteLine(
+                numbers[i].ToString().PadRight(5) +
+                vins[i].PadRight(15) +
+                brands[i].PadRight(12) +
+                models[i].ToString().PadRight(9) +
+                years[i].ToString().PadRight(7) +
+                mileages[i].ToString().PadRight(10) +
+                colors[i].PadRight(12) +
+                prices[i].ToString("F2").PadRight(14) +
+                (sold[i] ? "Так" : "Ні"));
         }
+
+        Console.WriteLine("\nКількість автомобілів: " + count);
+    }
+
+    static string ReadText()
+    {
+        string value = Console.ReadLine();
+
+        while (string.IsNullOrWhiteSpace(value))
+        {
+            Console.Write("Поле не може бути порожнім. Повторіть: ");
+            value = Console.ReadLine();
+        }
+
+        return value;
+    }
+
+    static int ReadInt()
+    {
+        int number;
+
+        while (!int.TryParse(Console.ReadLine(), out number) || number < 0)
+        {
+            Console.Write("Помилка! Введіть додатне ціле число: ");
+        }
+
+        return number;
+    }
+
+    static double ReadDouble()
+    {
+        double number;
+
+        while (!double.TryParse(Console.ReadLine(), out number) || number <= 0)
+        {
+            Console.Write("Помилка! Введіть ціну більше нуля: ");
+        }
+
+        return number;
     }
 }
