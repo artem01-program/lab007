@@ -21,12 +21,13 @@ class Program
         int nextIndex = 1;
         int choice = 0;
 
-        while (choice != 3)
+        while (choice != 4)
         {
             Console.WriteLine("===== АВТОСАЛОН =====");
             Console.WriteLine("1. Додати автомобіль");
             Console.WriteLine("2. Показати автомобілі");
-            Console.WriteLine("3. Вихід");
+            Console.WriteLine("3. Автоматичне заповнення");
+            Console.WriteLine("4. Вихід");
             Console.Write("Ваш вибір: ");
 
             int.TryParse(Console.ReadLine(), out choice);
@@ -42,12 +43,18 @@ class Program
                 ShowCars(numbers, vins, brands, models, years,
                     mileages, colors, prices, sold, count);
             }
-            else if (choice != 3)
+            else if (choice == 3)
+            {
+                FillCars(numbers, vins, brands, models, years,
+                    mileages, colors, prices, sold,
+                    ref count, ref nextIndex);
+            }
+            else if (choice != 4)
             {
                 Console.WriteLine("Неправильний вибір!");
             }
 
-            if (choice != 3)
+            if (choice != 4)
             {
                 Console.WriteLine("\nНатисніть клавішу...");
                 Console.ReadKey();
@@ -184,5 +191,39 @@ class Program
         }
 
         return number;
+    }
+    static void FillCars(int[] numbers, string[] vins,
+        string[] brands, int[] models, int[] years,
+        int[] mileages, string[] colors, double[] prices,
+        bool[] sold, ref int count, ref int nextIndex)
+    {
+        string[] newBrands = {
+            "BMW", "Audi", "Mercedes", "Toyota",
+            "Honda", "Volkswagen", "Ford"
+        };
+
+        for (int i = 0; i < 7; i++)
+        {
+            if (count >= 100)
+            {
+                Console.WriteLine("Сховище заповнене!");
+                return;
+            }
+
+            numbers[count] = nextIndex;
+            vins[count] = "VIN00000" + nextIndex;
+            brands[count] = newBrands[i];
+            models[count] = i + 1;
+            years[count] = 2020 + i;
+            mileages[count] = 10000 + i * 5000;
+            colors[count] = "Чорний";
+            prices[count] = 300000 + i * 50000;
+            sold[count] = false;
+
+            count++;
+            nextIndex++;
+        }
+
+        Console.WriteLine("Додано 7 автомобілів!");
     }
 }
