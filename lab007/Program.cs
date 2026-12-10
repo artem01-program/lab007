@@ -49,6 +49,78 @@ class Program
             Console.WriteLine("Помилка! Спробуйте ще раз.");
         }
     }
+    
+    static void SalesTable()
+    {
+        int rows = ReadInt("Кількість рядків: ", 1, 20);
+        int cols = ReadInt("Кількість стовпців: ", 1, 20);
+
+        int[,] a = new int[rows, cols];
+        int[] sums = new int[cols];
+
+        int total = 0;
+
+        for (int i = 0; i < rows; i++)
+        {
+            for (int j = 0; j < cols; j++)
+            {
+                a[i, j] = ReadInt(
+                    $"Марка {i + 1}, місяць {j + 1}: ", 0, 1000000);
+
+                sums[j] += a[i, j];
+            }
+        }
+
+        Console.WriteLine("\nТАБЛИЦЯ ПРОДАЖІВ");
+        Console.Write("Марка".PadRight(12));
+
+        for (int j = 0; j < cols; j++)
+            Console.Write($"Місяць {j + 1}".PadLeft(12));
+
+        Console.WriteLine("Разом".PadLeft(12));
+
+        for (int i = 0; i < rows; i++)
+        {
+            int sum = 0;
+
+            Console.Write($"Марка {i + 1}".PadRight(12));
+
+            for (int j = 0; j < cols; j++)
+            {
+                Console.Write($"{a[i, j],12}");
+                sum += a[i, j];
+            }
+
+            total += sum;
+            Console.WriteLine($"{sum,12}");
+        }
+
+        Console.Write("Разом".PadRight(12));
+
+        for (int j = 0; j < cols; j++)
+            Console.Write($"{sums[j],12}");
+
+        Console.WriteLine($"{total,12}");
+    }
+
+    static int ReadInt(string prompt, int min, int max)
+    {
+        int number;
+
+        while (true)
+        {
+            Console.Write(prompt);
+
+            if (int.TryParse(Console.ReadLine(), out number)
+                && number >= min && number <= max)
+            {
+                return number;
+            }
+
+            Console.WriteLine("Помилка! Спробуйте ще раз.");
+        }
+    }
+
 
     static void Main()
     {
@@ -71,7 +143,7 @@ class Program
                     break;
 
                 case 3:
-                    Console.WriteLine("Таблиця продажів буде додана.");
+                    SalesTable();
                     Pause();
                     break;
 
@@ -87,6 +159,7 @@ class Program
         }
     }
 
+   
     static int ShowMenu()
     {
         Console.WriteLine("===== АВТОСАЛОН =====");
@@ -94,15 +167,10 @@ class Program
         Console.WriteLine("2. Табулювання");
         Console.WriteLine("3. Таблиця продажів");
         Console.WriteLine("4. Вихід");
-        Console.Write("Ваш вибір: ");
 
-        int choice;
-
-        if (int.TryParse(Console.ReadLine(), out choice))
-            return choice;
-
-        return 0;
+        return ReadInt("Ваш вибір: ", 1, 4);
     }
+
 
     static void Pause()
     {
