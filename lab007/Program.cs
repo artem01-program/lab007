@@ -3,19 +3,46 @@ using System;
 
 class Program
 {
+    
+    static void FindMax(double[] values, int count,
+        out double max, out int index)
+    {
+        max = values[0];
+        index = 0;
+
+        for (int i = 1; i < count; i++)
+        {
+            if (values[i] > max)
+            {
+                max = values[i];
+                index = i;
+            }
+        }
+    }
+
+    static void ChangeNumber(int number)
+    {
+        number = 100;
+    }
+
+    static void ChangeArrayElement(double[] values)
+    {
+        values[0] = 999999;
+    }
+
     static void Main()
     {
         double[] prices = new double[100];
         int count = 0;
         int choice = 0;
 
-        while (choice != 3)
+        while (choice != 5)
         {
-            Console.WriteLine("===== АВТОСАЛОН =====");
             Console.WriteLine("1. Додати ціну автомобіля");
             Console.WriteLine("2. Показати ціни");
-            Console.WriteLine("3. Вихід");
-            Console.Write("Ваш вибір: ");
+            Console.WriteLine("3. Знайти найдорожчий автомобіль");
+            Console.WriteLine("4. Перевірка параметрів");
+            Console.WriteLine("5. Вихід");
 
             int.TryParse(Console.ReadLine(), out choice);
 
@@ -44,6 +71,42 @@ class Program
             else if (choice == 2)
             {
                 ShowValues(prices, count);
+            }
+            else if (choice == 3)
+            {
+                if (count > 0)
+                {
+                    FindMax(prices, count, out double max, out int index);
+
+                    Console.WriteLine("Найбільша ціна: " + max);
+                    Console.WriteLine("Номер автомобіля: " + index);
+                }
+                else
+                {
+                    Console.WriteLine("Масив порожній!");
+                }
+            }
+            else if (choice == 4)
+            {
+                int number = 10;
+
+                ChangeNumber(number);
+                Console.WriteLine("Число після методу: " + number);
+
+                if (count > 0)
+                {
+                    double oldPrice = prices[0];
+
+                    ChangeArrayElement(prices);
+
+                    Console.WriteLine("Ціна після зміни: " + prices[0]);
+
+                    prices[0] = oldPrice;
+                }
+                else
+                {
+                    Console.WriteLine("Масив порожній!");
+                }
             }
             else if (choice != 3)
             {
